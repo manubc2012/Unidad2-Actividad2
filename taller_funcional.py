@@ -4,9 +4,7 @@ Unidad 2 - Actividad 2
 """
 
 # ========== EJERCICIO 1 ==========
-# Calcular factorial de un número
 def factorial(n):
-    """Calcula el factorial de un número n"""
     if n == 0 or n == 1:
         return 1
     resultado = 1
@@ -16,7 +14,6 @@ def factorial(n):
 
 
 def ejercicio1():
-    """Pide un número y calcula su factorial"""
     print("\n=== EJERCICIO 1: Factorial ===")
     n = int(input("Ingrese un número para calcular su factorial: "))
     resultado = factorial(n)
@@ -24,14 +21,11 @@ def ejercicio1():
 
 
 # ========== EJERCICIO 2 ==========
-# Calcular área de un rectángulo
 def calcular_area_rectangulo(ancho, alto):
-    """Calcula el área de un rectángulo"""
     return ancho * alto
 
 
 def ejercicio2():
-    """Pide dimensiones y calcula área del rectángulo"""
     print("\n=== EJERCICIO 2: Área de Rectángulo ===")
     ancho = float(input("Ingrese la anchura del rectángulo: "))
     alto = float(input("Ingrese la altura del rectángulo: "))
@@ -40,9 +34,7 @@ def ejercicio2():
 
 
 # ========== EJERCICIO 3 ==========
-# Función lambda con filter para números positivos
 def ejercicio3():
-    """Usa lambda y filter para obtener números positivos"""
     print("\n=== EJERCICIO 3: Números Positivos ===")
     print("Ingrese números (ingrese 'fin' para terminar):")
     
@@ -60,10 +52,8 @@ def ejercicio3():
     if numeros:
         print(f"\nLista ingresada: {numeros}")
         
-        # Lambda que verifica si un número es positivo
         es_positivo = lambda x: x > 0
         
-        # Filtrar números positivos
         positivos = list(filter(es_positivo, numeros))
         print(f"Números positivos: {positivos}")
     else:
@@ -71,24 +61,16 @@ def ejercicio3():
 
 
 # ========== EJERCICIO 4 ==========
-# Generador de números pares
 def pares(n, m):
-    """
-    Generador que retorna todos los números pares entre n y m.
-    Precondiciones: n > 0, m > 0, n < m
-    """
-    # Validar condiciones
     if not (n > 0 and m > 0 and n < m):
         raise Exception("No es posible continuar con la operación")
     
-    # Generar números pares
     for numero in range(n, m + 1):
         if numero % 2 == 0:
             yield numero
 
 
 def ejercicio4():
-    """Solicita valores y demuestra el uso del generador de números pares"""
     print("\n=== EJERCICIO 4: Generador de Pares ===")
     try:
         n = int(input("Ingrese el valor de n (debe ser > 0): "))
@@ -103,9 +85,7 @@ def ejercicio4():
 
 
 # ========== EJERCICIO 5 ==========
-# Decorador para imprimir resultado de operación
 def imprimir_resultado(func):
-    """Decorador que imprime el resultado de una función"""
     def wrapper(*args, **kwargs):
         resultado = func(*args, **kwargs)
         print(f"El resultado de la operación es: {resultado}")
@@ -115,34 +95,28 @@ def imprimir_resultado(func):
 
 @imprimir_resultado
 def suma(a, b):
-    """Suma dos números"""
     return a + b
 
 
 @imprimir_resultado
 def multiplicacion(a, b):
-    """Multiplica dos números"""
     return a * b
 
 
 def ejercicio5():
-    """Demuestra el uso del decorador"""
     print("\n=== EJERCICIO 5: Decorador ===")
     suma(5, 3)
     multiplicacion(4, 7)
 
 
 # ========== EJERCICIO 6 ==========
-# Función recursiva para sumar de 1 a n
 def suma_recursiva(n):
-    """Calcula la suma de números de 1 a n de forma recursiva"""
     if n == 1:
         return 1
     return n + suma_recursiva(n - 1)
 
 
 def ejercicio6():
-    """Demuestra la función recursiva"""
     print("\n=== EJERCICIO 6: Suma Recursiva ===")
     n = int(input("Ingrese un número n para sumar de 1 a n: "))
     resultado = suma_recursiva(n)
@@ -150,17 +124,11 @@ def ejercicio6():
 
 
 # ========== EJERCICIO 7 ==========
-# Generador de identificadores para socios de un club
 def validar_dni(dni):
-    """Valida que el DNI tenga 7 u 8 dígitos"""
     return dni.isdigit() and (len(dni) == 7 or len(dni) == 8)
 
 
 def generar_identificador(nombre_completo, dni):
-    """
-    Genera un identificador único para un socio.
-    Formato: primer_nombre + cantidad_letras_apellido + primeros_3_digitos_dni
-    """
     partes = nombre_completo.strip().split()
     primer_nombre = partes[0]
     apellido = partes[-1]
@@ -170,19 +138,16 @@ def generar_identificador(nombre_completo, dni):
 
 
 def ejercicio7():
-    """Solicita datos de socios y genera identificadores"""
     print("\n=== EJERCICIO 7: Identificadores de Socios ===")
     print("Ingrese los datos de los socios (nombre vacío para terminar)")
     
     while True:
         nombre = input("\nNombre completo: ").strip()
         
-        # Condición de salida
         if nombre == "":
             print("Finalizando registro de socios.")
             break
         
-        # Validar DNI
         while True:
             dni = input("Número de DNI: ").strip()
             if validar_dni(dni):
@@ -190,20 +155,16 @@ def ejercicio7():
             else:
                 print("DNI inválido. Debe tener 7 u 8 dígitos. Intente nuevamente.")
         
-        # Generar y mostrar identificador
         identificador = generar_identificador(nombre, dni)
         print(f"Identificador generado: {identificador}")
 
 
 # ========== EJERCICIO 8 ==========
-# Validar dirección de email
 def es_email_valido(email):
-    """Verifica si un email es válido (contiene @)"""
     return "@" in email
 
 
 def ejercicio8():
-    """Solicita email y valida si es correcto"""
     print("\n=== EJERCICIO 8: Validación de Email ===")
     email = input("Ingrese su dirección de email: ").strip()
     
@@ -214,9 +175,7 @@ def ejercicio8():
 
 
 # ========== EJERCICIO 9 ==========
-# Análisis de código con conjuntos (sets)
 def ejercicio9():
-    """Responde preguntas sobre el código dado"""
     print("\n=== EJERCICIO 9: Análisis de Código ===")
     
     def agregar_elemento(set1, elemento):
@@ -241,17 +200,13 @@ def ejercicio9():
 
 
 # ========== EJERCICIO 10 ==========
-# Análisis de map() con lambda
 def ejercicio10():
-    """Demuestra y explica el uso de map() con lambda"""
     print("\n=== EJERCICIO 10: Map con Lambda ===")
     
-    # Datos a usar
     lista1 = [1, 2, 3]
     lista2 = [4, 5, 6]
     lista3 = [7, 8, 9]
     
-    # Operación con map() y lambda
     resultado = map(lambda x, y, z: x + y + z, lista1, lista2, lista3)
     
     print(f"Lista 1: {lista1}")
@@ -270,7 +225,6 @@ def ejercicio10():
 
 # ========== MENÚ PRINCIPAL ==========
 def menu_principal():
-    """Menú para ejecutar cada ejercicio"""
     opciones = {
         "1": ("Factorial", ejercicio1),
         "2": ("Área de rectángulo", ejercicio2),
@@ -310,33 +264,25 @@ def menu_principal():
 
 
 def ejecutar_todos():
-    """Ejecuta todos los ejercicios de demostración"""
     print("\n" + "="*50)
     print("EJECUTANDO TODOS LOS EJERCICIOS")
     print("="*50)
     
-    # Ejercicio 1
     print("\n=== EJERCICIO 1: Factorial ===")
     print(f"Factorial de 5: {factorial(5)}")
     print(f"Factorial de 0: {factorial(0)}")
     print(f"Factorial de 10: {factorial(10)}")
     
-    # Ejercicio 3
     ejercicio3()
     
-    # Ejercicio 4
     ejercicio4()
     
-    # Ejercicio 5
     ejercicio5()
     
-    # Ejercicio 6
     ejercicio6()
     
-    # Ejercicio 9
     ejercicio9()
     
-    # Ejercicio 10
     ejercicio10()
     
     print("\n" + "="*50)
@@ -347,3 +293,4 @@ def ejecutar_todos():
 
 if __name__ == "__main__":
     menu_principal()
+
