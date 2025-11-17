@@ -1,0 +1,5 @@
+Hola para ejecutar el taller es solo poner este comando en la raiz del proyecto 
+```
+python .\taller_funcional.py
+```
+Luego se mostrará un menú con todos los ejercicios en el que se puede ejecutar uno por uno o todos al tiempo
